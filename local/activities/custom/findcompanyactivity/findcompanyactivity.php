@@ -39,15 +39,26 @@ class CBPFindCompanyActivity extends BaseActivity {
             $companyName = $result['suggestions'][0]['value'];
             $companyAdress = $result['suggestions'][0]['data']['address']['value'];
 
+            global $USER;
+            $userId = (is_object($USER) && (int)$USER->GetID() > 0) ? (int)$USER->GetID() : 1;
+
+            $this->WriteToTrackingService('INN=[' . $this->Inn . '], user=' . $userId);
+
             //Добавление компании
             $result = CompanyTable::add([
                 'TITLE' => $companyName,
                 'COMPANY_TYPE' => 'PARTNER',
-                'ASSIGNED_BY_ID' => 1,
+                'ASSIGNED_BY_ID' => $userId,
                 'ADDRESS' => $companyAdress,
-                'CREATED_BY_ID' => 1,
-                'MODIFY_BY_ID' => 1,
+                'CREATED_BY_ID' => $userId,
+                'MODIFY_BY_ID' => $userId,
             ]);
+
+            if (!$result->isSuccess()) {
+                $this->WriteToTrackingService(implode('; ', $result->getErrorMessages()));
+                return CBPActivityExecutionStatus::Closed;
+            }
+
             $companyId = $result->getId();
 
             $dadata->close();

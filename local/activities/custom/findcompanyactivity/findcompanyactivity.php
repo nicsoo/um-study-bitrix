@@ -45,6 +45,8 @@ class CBPFindCompanyActivity extends BaseActivity {
                 'COMPANY_TYPE' => 'PARTNER',
                 'ASSIGNED_BY_ID' => 1,
                 'ADDRESS' => $companyAdress,
+                'CREATED_BY_ID' => 1,
+                'MODIFY_BY_ID' => 1,
             ]);
             $companyId = $result->getId();
 

@@ -45,21 +45,31 @@ class CBPFindCompanyActivity extends BaseActivity {
             $this->WriteToTrackingService('INN=[' . $this->Inn . '], user=' . $userId);
 
             //Добавление компании
-            $result = CompanyTable::add([
-                'TITLE' => $companyName,
-                'COMPANY_TYPE' => 'PARTNER',
-                'ASSIGNED_BY_ID' => $userId,
-                'ADDRESS' => $companyAdress,
-                'CREATED_BY_ID' => $userId,
-                'MODIFY_BY_ID' => $userId,
-            ]);
 
-            if (!$result->isSuccess()) {
-                $this->WriteToTrackingService(implode('; ', $result->getErrorMessages()));
-                return CBPActivityExecutionStatus::Closed;
+            $isCompanyExists = CompanyTable::getList([
+                'select' => ['ID'],
+                'filter' => [
+                    '=TITLE' => $companyName,
+                ],
+                'limit' => 1,
+            ])->fetch();
+            if ($isCompanyExists) {
+                $companyId = (int)$isCompanyExists['ID'];
+            } else {
+                $result = CompanyTable::add([
+                    'TITLE' => $companyName,
+                    'COMPANY_TYPE' => 'PARTNER',
+                    'ASSIGNED_BY_ID' => $userId,
+                    'ADDRESS' => $companyAdress,
+                    'CREATED_BY_ID' => $userId,
+                    'MODIFY_BY_ID' => $userId,
+                ]);
+                if (!$result->isSuccess()) {
+                    $this->WriteToTrackingService(implode('; ', $result->getErrorMessages()));
+                    return CBPActivityExecutionStatus::Closed;
+                }
+                $companyId = (int)$result->getId();
             }
-
-            $companyId = $result->getId();
 
             $dadata->close();
             $this->setProperty('CompanyID', $companyId);

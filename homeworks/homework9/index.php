@@ -14,7 +14,9 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
 
 <h4 class="mb-3">Пояснительная записка</h4>
 <div>
-    Тут добавить описание того что и как было реализовано.
+   • Создал активити FindCompany;<br>
+   • Данный активити ищет компанию по переданному ИНН через сервис DADATA и в случае, если компании еще не существует - создает ее через CompanyTable::add; <br>
+   • ИНН мы передаем в дизайнере БП, когда уже вставляем активити в БП. Ставим галочку на БП "запускать при создании", чтобы БП запускался при создании обьекта в списке<br>
 </div>
 <br>
 <br>
@@ -32,7 +34,7 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
         <ul class="list-group list-group-flush">
 
             <li class="list-group-item list-group-item-action">
-                <a href="#"
+                <a href="/services/lists/24/bp_edit/6/"
                    class="d-flex justify-content-between align-items-center">
                 <span>
                     Ссылка на БП
@@ -44,7 +46,7 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="#"
+                <a href="/services/lists/24/view/0/?list_section_id="
                    class="d-flex justify-content-between align-items-center">
                 <span>
                     Ссылка на ИБ
@@ -68,7 +70,7 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="#"
+                <a href="/services/lists/24/bp_edit/6/#A57878_85197_48211_40796"
                    class="d-flex justify-content-between align-items-center">
                 <span>
                     Ссылка на активити
@@ -80,16 +82,28 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/bitrix/admin/fileman_file_view.php?path=/local/activities/custom/findcompanyactivity/findcompanyactivity.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    Ссылки на просмотр кода основных файлов ДЗ (связь таблиц, ORM, классы  и т.д.)
+                    findcompanyactivity.php
                 </span>
                     <span class="badge bg-warning">
                     файл в админке
                 </span>
                 </a>
             </li>
+            <li class="list-group-item list-group-item-action">
+                <a href="/bitrix/admin/fileman_file_view.php?path=/local/activities/custom/findcompanyactivity/.description.php"
+                   class="d-flex justify-content-between align-items-center">
+                <span>
+                    .description.php
+                </span>
+                    <span class="badge bg-warning">
+                    файл в админке
+                </span>
+                </a>
+            </li>
+            
         </ul>
     </div>
 

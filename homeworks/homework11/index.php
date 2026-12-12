@@ -14,16 +14,12 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
 
 <h4 class="mb-3">Пояснительная записка</h4>
 <div>
-    Тут добавить описание того что и как было реализовано.
+    Создан исходящий веб-хук на файл crmLeadComment.php
+    Создано поле "Дата последнего контакта" - UF_CRM_1797101387580
+    Далее получаем из $_POST ID комментария. И через ORM TimelineBindingTable получаем Лида.
+    Далее у лида обновляем UF_CRM_1797101387580 и готово.
 </div>
 <br>
-<br>
-<hr>
-
-
-    <div style="color: red;font-style: italic;">
-        &darr;&darr;&darr; ссылки ниже заменить на свои &darr;&darr;&darr;
-    </div>
 
     <div class="card shadow-sm mt-4">
         <div class="card-header bg-success text-white">
@@ -32,7 +28,7 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
         <ul class="list-group list-group-flush">
 
             <li class="list-group-item list-group-item-action">
-                <a href="#"
+                <a href="/crm/lead/details/2/"
                    class="d-flex justify-content-between align-items-center">
                 <span>
                     Ссылка на карточку контакта для теста
@@ -44,10 +40,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="#"
+                <a href="/devops/edit/out-hook/1/"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    Ссылка на приложение
+                    Ссылка на хук
                 </span>
                     <span class="badge bg-warning">
                     Ссылка на просмотр
@@ -56,22 +52,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="#"
+                <a href="/bitrix/admin/fileman_file_view.php?path=/webhooks/crmLeadComment.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    Ссылка на код приложения
-                </span>
-                    <span class="badge bg-warning">
-                    файл в админке
-                </span>
-                </a>
-            </li>
-
-            <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
-                   class="d-flex justify-content-between align-items-center">
-                <span>
-                    Ссылки на просмотр кода основных файлов ДЗ (связь таблиц, ORM, классы  и т.д.)
+                    /webhooks/crmLeadComment.php - файл
                 </span>
                     <span class="badge bg-warning">
                     файл в админке

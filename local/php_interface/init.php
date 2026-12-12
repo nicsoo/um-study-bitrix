@@ -8,4 +8,7 @@
         require_once (__DIR__ . '/../../vendor/autoload.php');
     }
 
-
+    AddEventHandler('iblock', 'OnAfterIBlockElementAdd', ['App\Classes\Applications', 'OnAfterIBlockAddHandler']);
+    AddEventHandler('iblock', 'OnAfterIBlockElementUpdate', ['App\Classes\Applications', 'OnAfterIBlockUpdateHandler']);
+    AddEventHandler('iblock', 'OnBeforeIBlockElementDelete', ['App\Classes\Applications', 'OnBeforeIBlockDeleteHandler']);
+    AddEventHandler('iblock', 'OnAfterIBlockElementDelete', ['App\Classes\Applications', 'OnAfterIBlockDeleteHandler']);

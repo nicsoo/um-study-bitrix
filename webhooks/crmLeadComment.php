@@ -9,24 +9,21 @@ use Bitrix\Crm\Timeline\Entity\TimelineBindingTable;
 Loader::includeModule('crm');
 
 $token = $_POST['auth']['application_token'] ?? '';
-if ($token !== 'qsol7l3ghw1bx32yfjv0jw8exctayzjw') {
+if ($token !== 'dg9axd6vqasi10d0smflb86xfkzhgkwj') {
     http_response_code(403);
     exit;
 }
 
-if ($_POST['event'] == 'ONCRMTIMELINECOMMENTADD') {
+if ($_POST['event'] == 'ONCRMACTIVITYADD') {
     $taskID = (int)$_POST['data']['FIELDS']['ID'];
-    $row = TimelineBindingTable::getList([
-        'filter' => [
-            '=OWNER_ID' => $taskID,
-            '=ENTITY_TYPE_ID' => \CCrmOwnerType::Lead,
-        ],
-        'select' => ['ENTITY_ID'],
-    ])->fetch();
-    if ($row === false) {
+    $activity = \CCrmActivity::GetByID($taskID, false);
+    if (
+        !$activity
+        || (int)$activity['OWNER_TYPE_ID'] !== \CCrmOwnerType::Lead
+    ) {
         return;
     }
-    $leadId = (int)$row['ENTITY_ID'];
+    $leadId = (int)$activity['OWNER_ID'];
     $lead = new \CCrmLead(false);
     $fields = [
         'UF_CRM_1797101387580' => new DateTime(),

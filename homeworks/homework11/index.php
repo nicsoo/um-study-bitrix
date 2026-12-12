@@ -14,10 +14,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
 
 <h4 class="mb-3">Пояснительная записка</h4>
 <div>
-    Создан исходящий веб-хук на файл crmLeadComment.php
+    Создан исходящий веб-хук при событии ONCRMACTIVITYADD на файл crmLeadComment.php
     Создано поле "Дата последнего контакта" - UF_CRM_1797101387580
-    Далее получаем из $_POST ID комментария. И через ORM TimelineBindingTable получаем Лида.
-    Далее у лида обновляем UF_CRM_1797101387580 и готово.
+    В crmLeadComment.php получаем из запроса $_POST ID дела и уже через обьект дела получаем нашего лида.
+    Далее у лида обновляем UF_CRM_1797101387580 и выставляем текущее время/дату и обновляем лида.
 </div>
 <br>
 

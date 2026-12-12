@@ -14,17 +14,14 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
 
 <h4 class="mb-3">Пояснительная записка</h4>
 <div>
-    Тут добавить описание того что и как было реализовано.
+    Создан класс Applications. В нем созданы хендлеры, которые будут вызываться при событиях в заявках.
+    На событие добавления - OnAfterIBlockElementAdd создан хендлер OnAfterIBlockAddHandler. В котором создается сделка. В этом ДЗ я исхожу из того, что сделка создается только по заявке. Соответственно поле "Сделка" недоступно для редактирования в "Заявке", а создается автоматически.
+    На событие обновление "Заявки" - OnAfterIBlockElementUpdate создан хендлер - OnAfterIBlockUpdateHandler.
+    На событие удаления мы завязываемся уже на 2 события OnBeforeIBlockElementDelete и OnAfterIBlockElementDelete и создаем 2 хендлера. Перед удалением мы получаем ID сделки, которая привязана к удаляемой "Заявке" для удаления и помещаем его в массив нашего обьекта класса в переменную $dealsToDelete с ключом ID удаленной заявки. После удаления "Заявки" - мы получаем только ID удаленной заявки и уже по нему в массиве $dealsToDelete находим сделки для удаления. Далее происходит простое удаление по ID сделки. 
 </div>
 <br>
 <br>
-<hr>
 
-
-
-    <div style="color: red;font-style: italic;">
-        &darr;&darr;&darr; ссылки ниже заменить на свои &darr;&darr;&darr;
-    </div>
 
     <div class="card shadow-sm mt-4">
         <div class="card-header bg-success text-white">
@@ -33,7 +30,7 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
         <ul class="list-group list-group-flush">
 
             <li class="list-group-item list-group-item-action">
-                <a href="#"
+                <a href="/bitrix/admin/iblock_list_admin.php?IBLOCK_ID=25&type=lists&lang=ru&find_section_section=0&SECTION_ID=0&apply_filter=Y"
                    class="d-flex justify-content-between align-items-center">
                 <span>
                     Ссылка на ИБ Заявки
@@ -57,10 +54,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Classes/Applications.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    Файл с используемыми событиями Сделки: НАЗВАНИЕ_СОБЫТИЯ - ФУНКЦИЯ
+                    local/App/Classes/Applications.php
                 </span>
                     <span class="badge bg-warning">
                     файл в админке
@@ -69,10 +66,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
+                <a href="/bitrix/admin/fileman_file_view.php?path=/local/php_interface/init.php"
                    class="d-flex justify-content-between align-items-center">
                 <span>
-                    Файл с используемыми событиями Заявки: НАЗВАНИЕ_СОБЫТИЯ - ФУНКЦИЯ
+                    local/php_interface/init.php
                 </span>
                     <span class="badge bg-warning">
                     файл в админке
@@ -80,17 +77,6 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
                 </a>
             </li>
 
-            <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/fileman_file_view.php?path=/local/App/Debug/Log.php"
-                   class="d-flex justify-content-between align-items-center">
-                <span>
-                    Ссылки на просмотр кода основных файлов ДЗ (связь таблиц, ORM, классы  и т.д.)
-                </span>
-                    <span class="badge bg-warning">
-                    файл в админке
-                </span>
-                </a>
-            </li>
         </ul>
     </div>
 

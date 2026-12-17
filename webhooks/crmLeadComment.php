@@ -9,7 +9,7 @@ use Bitrix\Crm\Timeline\Entity\TimelineBindingTable;
 Loader::includeModule('crm');
 
 $token = $_POST['auth']['application_token'] ?? '';
-if ($token !== 'dg9axd6vqasi10d0smflb86xfkzhgkwj') {
+if ($token !== 'ighz4p3labnx4di3ubred3xdpxykw2jm') {
     http_response_code(403);
     exit;
 }

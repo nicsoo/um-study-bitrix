@@ -30,7 +30,7 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
         <ul class="list-group list-group-flush">
 
             <li class="list-group-item list-group-item-action">
-                <a href="/bitrix/admin/iblock_list_admin.php?IBLOCK_ID=25&type=lists&lang=ru&find_section_section=0&SECTION_ID=0&apply_filter=Y"
+                <a href="/services/lists/25/"
                    class="d-flex justify-content-between align-items-center">
                 <span>
                     Ссылка на ИБ Заявки

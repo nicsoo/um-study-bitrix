@@ -15,9 +15,9 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
 <h4 class="mb-3">Пояснительная записка</h4>
 <div>
     Создан исходящий веб-хук при событии ONCRMACTIVITYADD на файл crmLeadComment.php
-    Создано поле "Дата последнего контакта" - UF_CRM_1797101387580
-    В crmLeadComment.php получаем из запроса $_POST ID дела и уже через обьект дела получаем нашего лида.
-    Далее у лида обновляем UF_CRM_1797101387580 и выставляем текущее время/дату и обновляем лида.
+    Создано поле "Дата последнего контакта" - UF_CRM_1797881612
+    В crmLeadComment.php получаем из запроса $_POST ID дела и через входящий вебхук crm.activity.get получаем лида.
+    Далее у лида через crm.lead.update обновляем UF_CRM_1797881612 и выставляем текущее время/дату через new DateTime.
 </div>
 <br>
 
@@ -28,10 +28,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
         <ul class="list-group list-group-flush">
 
             <li class="list-group-item list-group-item-action">
-                <a href="/crm/lead/details/2/"
-                   class="d-flex justify-content-between align-items-center">
+                <a href="https://b24-vhcy7f.bitrix24.ru/crm/lead/details/1/"
+                   class="d-flex justify-content-between align-items-center" target="_blank">
                 <span>
-                    Ссылка на карточку контакта для теста
+                    Ссылка на карточку контакта для теста (Ведет на облачный сайт)
                 </span>
                     <span class="badge bg-primary">
                     Ссылка на просмотр
@@ -40,10 +40,10 @@ Asset::getInstance()->addCss('//cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bo
             </li>
 
             <li class="list-group-item list-group-item-action">
-                <a href="/devops/edit/out-hook/1/"
-                   class="d-flex justify-content-between align-items-center">
+                <a href="https://b24-vhcy7f.bitrix24.ru/devops/list/"
+                   class="d-flex justify-content-between align-items-center" target="_blank">
                 <span>
-                    Ссылка на хук
+                    Ссылка на хуки (Ведет на облачный сайт)
                 </span>
                     <span class="badge bg-warning">
                     Ссылка на просмотр

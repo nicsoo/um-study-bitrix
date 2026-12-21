@@ -1,67 +1,40 @@
 <?php
 
-file_put_contents(__DIR__ . "/hook.log", date("c") . " hit method=" . ($_SERVER["REQUEST_METHOD"] ?? "") . "\n", FILE_APPEND);
-
-define("NO_KEEP_STATISTIC", true);
-define("NOT_CHECK_PERMISSIONS", true);
-require $_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php";
-
-use Bitrix\Main\Loader;
-use Bitrix\Main\Type\DateTime;
-
-Loader::includeModule("crm");
-
-function leadTrace(string $message): void
+function callRest($method, $params)
 {
-    file_put_contents(__DIR__ . "/hook.log", date("c") . " " . $message . "\n", FILE_APPEND);
+    $curl = curl_init("https://b24-vhcy7f.bitrix24.ru/rest/1/a9yrrsovpojksm8d/" . $method . ".json");
+    curl_setopt($curl, CURLOPT_POST, true);
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_HTTPHEADER, ["Content-Type: application/json"]);
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($params));
+    $result = json_decode(curl_exec($curl), true);
+    curl_close($curl);
+
+    return $result;
 }
 
-$payload = $_POST;
-if ($payload === []) {
-    parse_str((string)file_get_contents("php://input"), $parsed);
-    if (is_array($parsed) && $parsed !== []) {
-        $payload = $parsed;
-    }
-}
-
-$event = (string)($payload["event"] ?? "");
-$activityId = (int)($payload["data"]["FIELDS"]["ID"] ?? 0);
-$token = (string)($payload["auth"]["application_token"] ?? "");
-leadTrace("event=" . $event . " activityId=" . $activityId . " tokenOk=" . ($token === "ighz4p3labnx4di3ubred3xdpxykw2jm" ? "Y" : "N"));
-
-if ($token !== "ighz4p3labnx4di3ubred3xdpxykw2jm") {
+$token = $_POST["auth"]["application_token"] ?? "";
+if ($token !== "h1awexfboq92kvqb2qa6wopv10kl4jlu") {
     http_response_code(403);
     exit;
 }
 
-if ($event !== "ONCRMACTIVITYADD") {
-    leadTrace("skip event");
-    return;
+if ($_POST["event"] == "ONCRMACTIVITYADD") {
+    $taskID = (int)$_POST["data"]["FIELDS"]["ID"];
+    $response = callRest("crm.activity.get", ["id" => $taskID]);
+    $activity = $response["result"] ?? false;
+    if (
+        !$activity
+        || (int)$activity["OWNER_TYPE_ID"] !== 1
+    ) {
+        return;
+    }
+
+    $leadId = (int)$activity["OWNER_ID"];
+    callRest("crm.lead.update", [
+        "id" => $leadId,
+        "fields" => [
+            "UF_CRM_1797881612" => (new DateTime())->format("d.m.Y H:i:s"),
+        ],
+    ]);
 }
-
-$activity = \CCrmActivity::GetByID($activityId, false);
-if (!$activity) {
-    leadTrace("activity not found");
-    return;
-}
-
-$ownerTypeId = (int)$activity["OWNER_TYPE_ID"];
-$ownerId = (int)$activity["OWNER_ID"];
-leadTrace("ownerType=" . $ownerTypeId . " ownerId=" . $ownerId);
-
-if ($ownerTypeId !== \CCrmOwnerType::Lead || $ownerId <= 0) {
-    leadTrace("not a lead");
-    return;
-}
-
-$lead = new \CCrmLead(false);
-$fields = [
-    "UF_CRM_1797101387580" => (new DateTime())->toString(),
-];
-$result = $lead->Update($ownerId, $fields);
-if ($result === false) {
-    leadTrace("update failed: " . $lead->LAST_ERROR);
-    return;
-}
-
-leadTrace("update ok lead=" . $ownerId);
